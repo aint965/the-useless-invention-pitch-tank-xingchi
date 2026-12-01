@@ -8,7 +8,7 @@ Entry for the [make.fun bounty "The Useless Invention Pitch Tank"](https://make.
 
 ## The pitch
 
-> Meet the SnoozeMaster: an alarm clock that hits snooze on itself before you wake up, so you'll never oversleep — or wake up — and investors, I already quit my job, so this has to work.
+> Meet the SnoozeMaster: an alarm clock that snoozes itself before you wake up, so you'll never oversleep — or wake up. Investors, I already quit my job, so this has to work.
 
 ## Why this line
 
@@ -31,10 +31,11 @@ Candidates drafted and compared against the judge's criteria (most important fir
 
 - **Round 1 (draft):** "Investors, meet the SnoozeMaster 3000: an alarm clock that hits snooze on itself before you even wake up, so you will never oversleep — or ever wake up — and I need $200,000, mostly for rent." Defects: "3000" adds nothing; "even" wastes a word; the rent line undercuts the desperation with a second joke that fights the close.
 - **Round 2 (final):** cut the model number, cut "even", replaced the money ask with "I already quit my job, so this has to work" — one closing beat instead of two, spoken directly to the investors, and the desperation is now the punchline rather than a price tag.
+- **Round 3 (revision, 1 Dec 2026):** three defects fixed, each in its own edit with a run in between. (1) The program wrote blindly — a bad pitch, stray newline or over-long line would have shipped silently and failed the gate with Valid 0 — so `main.ts` now validates the pitch before writing (exactly one line, 1–200 non-blank characters, no `\n`/`\r`) and throws loudly otherwise. (2) The pitch itself was tightened twice: " — and investors," became ". Investors," so the desperate close lands as its own beat instead of trailing off the twist, and "hits snooze on itself" became "snoozes itself" — one verb doing three words' job, and funnier, since the clock performs the human's action on itself. 184 → 179 → 172 characters, same setup, same twist, same close. (3) The first self-check only validated the in-memory string, so a truncated or corrupted write would still have shipped unnoticed — `main.ts` now reads the file back after writing and throws unless it is byte-identical to the validated pitch with no trailing newline.
 
 ## How it works
 
-`main.ts` runs on Node 22 with no dependencies and writes the pitch — deterministically, byte-identical on every run — to `/output/entry.txt`.
+`main.ts` runs on Node 22 with no dependencies and writes the pitch — deterministically, byte-identical on every run — to `/output/entry.txt`. Before writing it validates the pitch (exactly one line, 1–200 non-blank characters, no trailing newline) and after writing it reads the file back and throws unless it matches the validated pitch exactly.
 
 ```sh
 node main.ts
